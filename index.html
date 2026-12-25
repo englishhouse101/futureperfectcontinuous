@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Future Perfect Continuous — Interactive Lesson &amp; Builder | English House 101</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif'],serif:['Newsreader','Georgia','serif']}}}};
+</script>
+<style>
+:root{--bg-page:#fbf8f1;--bg-card:#fffdf8;--bg-surface:#f5efe2;--text-primary:#1f2421;--border-color:#eadca6;--accent-terra:#c96847;--accent-terra-hover:#b35738;--pill-gold-bg:#f9ebc2;--pill-gold-text:#5a3e09}
+html.dark{--bg-page:#0e1318;--bg-card:#141b22;--bg-surface:#1d2630;--text-primary:#f1f5f9;--border-color:#334155;--accent-terra:#d47453;--accent-terra-hover:#c16140;--pill-gold-bg:rgba(245,158,11,.16);--pill-gold-text:#fcd34d}
+body{background-color:var(--bg-page);color:var(--text-primary);-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+.editorial-card{background-color:var(--bg-card);border:1.5px solid var(--border-color);box-shadow:0 8px 28px rgba(120,92,32,.06)}
+.terra-btn{background-color:var(--accent-terra);color:#fff;box-shadow:0 4px 12px rgba(201,104,71,.28)}
+.terra-btn:hover{background-color:var(--accent-terra-hover)}
+.gold-badge{background-color:var(--pill-gold-bg);color:var(--pill-gold-text);border:1px solid var(--border-color)}
+.editorial-input{background:#fff;border:1.5px solid #e6cf8b;color:#1f2421}
+.editorial-input:focus{outline:none;border-color:#c96847;box-shadow:0 0 0 3px rgba(201,104,71,.16)}
+html.dark .editorial-card,html.dark main,html.dark #welcomeScreen{background:var(--bg-card)!important;border-color:var(--border-color)!important}
+html.dark aside#sidebarDrawer{background:#0f172a!important;border-color:#334155!important}
+html.dark .bg-white{background:#141b22!important}
+html.dark .bg-slate-50,html.dark .bg-slate-50\/60{background:#0f172a!important}
+html.dark .bg-slate-100,html.dark .bg-slate-100\/90{background:#1e293b!important}
+html.dark .text-slate-900{color:#f8fafc!important}
+html.dark .text-slate-800,html.dark .text-slate-700{color:#e2e8f0!important}
+html.dark .text-slate-600,html.dark .text-slate-500{color:#94a3b8!important}
+html.dark .border-slate-100,html.dark .border-slate-200,html.dark .border-slate-300{border-color:#334155!important}
+html.dark .bg-yellow-50\/90,html.dark .bg-yellow-50\/70,html.dark .bg-yellow-50\/50{background:rgba(245,158,11,.12)!important}
+html.dark .border-amber-200\/90,html.dark .border-amber-300\/90{border-color:rgba(245,158,11,.35)!important}
+html.dark .text-amber-800,html.dark .text-amber-800\/90,html.dark .text-amber-700\/80{color:#fcd34d!important}
+html.dark .bg-emerald-50\/50,html.dark .bg-emerald-50\/40{background:rgba(16,185,129,.14)!important}
+html.dark .border-emerald-200,html.dark .border-emerald-400{border-color:rgba(16,185,129,.42)!important}
+html.dark .text-emerald-800,html.dark .text-emerald-700{color:#6ee7b7!important}
+html.dark .bg-rose-50\/40{background:rgba(244,63,94,.14)!important}
+html.dark .border-rose-200,html.dark .border-rose-400{border-color:rgba(244,63,94,.42)!important}
+html.dark .text-rose-800,html.dark .text-rose-700{color:#fda4af!important}
+html.dark input,html.dark .editorial-input{background:#0f172a!important;color:#f8fafc!important;border-color:#334155!important}
+html.dark select{color:#f8fafc!important}
+#sidebarBackdrop{position:fixed;inset:0;z-index:900;background:rgba(15,23,42,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s}
+#sidebarBackdrop.open{opacity:1;pointer-events:auto}
+#sidebarDrawer{position:fixed;top:0;left:0;height:100%;width:288px;max-width:85vw;z-index:1000;transform:translateX(-100%);transition:transform .28s cubic-bezier(.25,.46,.45,.94)}
+#sidebarDrawer.open{transform:translateX(0)}
+.slot-token{text-decoration-thickness:2.5px;text-underline-offset:5px;border-radius:4px;padding:0 2px}
+.slot-subject{color:#0f172a;text-decoration:underline #94a3b8}
+.slot-verb{color:#4f46e5;text-decoration:underline #6366f1}
+.slot-complement{color:#0f766e;text-decoration:underline #14b8a6}
+.slot-time{color:#b45309;text-decoration:underline #d97706}
+html.dark .slot-subject{color:#f8fafc;text-decoration-color:#64748b}
+html.dark .slot-verb{color:#818cf8;text-decoration-color:#818cf8}
+html.dark .slot-complement{color:#2dd4bf;text-decoration-color:#2dd4bf}
+html.dark .slot-time{color:#fbbf24;text-decoration-color:#fbbf24}
+.pill-btn{transition:all .16s}
+.pill-btn:active{transform:scale(.97)}
+@keyframes fadeSlide{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.animate-fade{animation:fadeSlide .22s ease-out}
+.howto-panel{transition:max-height .28s,opacity .24s,margin .24s;overflow:hidden}
+.howto-closed{max-height:0;opacity:0;margin-top:0;pointer-events:none}
+.howto-open{max-height:420px;opacity:1;margin-top:16px}
+</style>
+</head>
+<body class="min-h-screen py-5 px-3 sm:px-6 lg:py-8">
+<div id="sidebarBackdrop" aria-hidden="true"></div>
+<aside id="sidebarDrawer" aria-label="Lesson navigation" class="bg-white border-r border-slate-200 shadow-2xl flex flex-col p-5">
+  <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+    <div><p class="font-serif text-base font-bold text-slate-900">Future Perfect Continuous</p><p class="text-[11px] font-medium text-slate-500">English House 101</p></div>
+    <button id="sidebarCloseBtn" type="button" aria-label="Close menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 cursor-pointer">&times;</button>
+  </div>
+  <nav class="mt-4 flex flex-col gap-1.5 flex-1">
+    <button type="button" data-tab="definition" class="nav-tab pill-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold cursor-pointer bg-slate-900 text-white shadow-sm">1. Definition &amp; Guide</button>
+    <button type="button" data-tab="builder" class="nav-tab pill-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold cursor-pointer text-slate-600 hover:bg-slate-100">2. Sentence Builder</button>
+    <button type="button" data-tab="exercises" class="nav-tab pill-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold cursor-pointer text-slate-600 hover:bg-slate-100 flex items-center justify-between"><span>3. Exercises (3 + Verbs)</span><span id="navProgressBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">0/3</span></button>
+    <button type="button" data-tab="results" class="nav-tab pill-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold cursor-pointer text-slate-600 hover:bg-slate-100">4. Result &amp; Send</button>
+  </nav>
+  <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+    <span class="text-xs font-semibold text-slate-600">Theme</span>
+    <button id="sidebarThemeToggleBtn" type="button" class="pill-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200 cursor-pointer"><span class="theme-label">Dark</span></button>
+  </div>
+</aside>
+
+<div class="max-w-5xl mx-auto">
+  <section id="welcomeScreen" class="editorial-card rounded-3xl p-4 sm:p-7 animate-fade">
+    <div class="flex items-center justify-between pb-4">
+      <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">English House 101</span>
+      <button id="welcomeThemeToggleBtn" type="button" class="pill-btn bg-white text-slate-700 border border-[#e6cf8b] text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer"><span class="theme-label">Dark</span></button>
+    </div>
+    <div class="w-full overflow-hidden rounded-2xl border border-[#eadca6] shadow-sm">
+      <svg viewBox="0 0 1200 340" class="w-full h-44 sm:h-60 object-cover block" role="img" aria-label="Panoramic watercolor illustration of a winding river flowing past sunlit hills and trees">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c3dce8"/><stop offset="65%" stop-color="#f3ebd6"/><stop offset="100%" stop-color="#faf3e4"/></linearGradient>
+          <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b8c9b8"/><stop offset="100%" stop-color="#98b09d"/></linearGradient>
+          <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8da78e"/><stop offset="100%" stop-color="#6b856f"/></linearGradient>
+          <linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9ec4d4"/><stop offset="50%" stop-color="#c1dce6"/><stop offset="100%" stop-color="#8db5c7"/></linearGradient>
+        </defs>
+        <rect width="1200" height="340" fill="url(#sky)"/>
+        <circle cx="960" cy="80" r="46" fill="#f7df9c" opacity=".72"/>
+        <ellipse cx="260" cy="60" rx="110" ry="16" fill="#fff" opacity=".65"/>
+        <path d="M0,220 Q300,170 620,214 T1200,196 L1200,340 L0,340 Z" fill="url(#h1)" opacity=".92"/>
+        <path d="M0,264 Q380,226 740,262 T1200,246 L1200,340 L0,340 Z" fill="url(#h2)"/>
+        <path d="M0,300 Q280,266 560,296 T1200,278 L1200,340 L0,340 Z" fill="url(#riv)" opacity=".9"/>
+        <path d="M390,236 Q590,186 790,236" fill="none" stroke="#d8b07b" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+        <rect x="84" y="156" width="12" height="90" rx="4" fill="#775944"/><circle cx="90" cy="128" r="52" fill="#729668" opacity=".92"/><circle cx="58" cy="148" r="34" fill="#89ad7f" opacity=".84"/>
+        <rect x="1104" y="156" width="12" height="90" rx="4" fill="#775944"/><circle cx="1110" cy="128" r="52" fill="#729668" opacity=".92"/><circle cx="1078" cy="148" r="34" fill="#89ad7f" opacity=".84"/>
+      </svg>
+    </div>
+    <div class="max-w-xl mx-auto text-center pt-6 pb-3 space-y-5">
+      <div class="space-y-1.5">
+        <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-slate-800">ENGLISH HOUSE 101 <span class="font-serif italic font-normal normal-case tracking-normal text-[#b45a3c] ml-1">by Ahmad Dahlan (Alan)</span></p>
+        <div class="pt-1"><span class="gold-badge inline-flex px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">Interactive Lesson</span></div>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 pt-1">Future Perfect Continuous</h1>
+      </div>
+      <div class="editorial-card rounded-2xl p-5 sm:p-6 text-left space-y-4">
+        <div>
+          <label for="welcomeNameInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">Student Full Name <span class="text-rose-600">*</span></label>
+          <input id="welcomeNameInput" type="text" autocomplete="name" placeholder="Type your full name to begin..." class="editorial-input w-full px-4 py-3 rounded-xl text-sm font-medium"/>
+          <p id="welcomeError" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Please enter your full name before starting.</p>
+        </div>
+        <button id="startLessonBtn" type="button" class="terra-btn pill-btn w-full px-6 py-3.5 rounded-xl text-sm font-bold cursor-pointer">Start Learning &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="hidden editorial-card rounded-3xl p-5 sm:p-8">
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-start gap-3">
+        <button id="hamburgerBtn" type="button" aria-label="Open menu" class="pill-btn mt-0.5 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white text-slate-800 border border-[#e6cf8b] cursor-pointer shrink-0">&#9776;</button>
+        <div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Future Perfect Continuous</h1>
+          <p class="text-sm font-medium text-slate-500 mt-0.5">Interactive Lesson &amp; Builder &middot; English House 101 <span class="font-serif italic text-[#b45a3c]">by Ahmad Dahlan (Alan)</span></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center bg-slate-100/90 border border-slate-200 rounded-full p-1 gap-1">
+          <span class="text-[11px] font-semibold text-slate-500 pl-2.5">Voice:</span>
+          <select id="accentSelect" aria-label="Speech accent" class="bg-transparent text-xs font-bold text-slate-800 pr-2 py-1 rounded-full focus:outline-none cursor-pointer">
+            <option value="en-US">US</option><option value="en-GB">UK</option><option value="en-AU">AUS</option>
+          </select>
+        </div>
+        <button id="themeToggleBtn" type="button" class="pill-btn bg-white text-slate-700 border border-slate-200 text-xs font-semibold px-3 py-2 rounded-full cursor-pointer"><span class="theme-label">Dark</span></button>
+        <button id="howToToggleBtn" type="button" class="pill-btn bg-white text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-2 rounded-full cursor-pointer">How to</button>
+      </div>
+    </header>
+
+    <section id="howToPanel" class="howto-panel howto-closed" aria-hidden="true">
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-600 flex items-start justify-between gap-3">
+        <ul class="space-y-1 text-xs sm:text-sm list-disc list-inside">
+          <li>Use the <strong>Menu (&#9776;)</strong> at the top-left to switch between sections.</li>
+          <li><strong>Definition &amp; Guide:</strong> Read the rules and tap speaker buttons to hear examples.</li>
+          <li><strong>Sentence Builder:</strong> Toggle <em>For Duration</em> or <em>By Future Time</em> and tap chips to build sentences.</li>
+          <li><strong>Exercises:</strong> Complete Practices 1–3 (each has a <strong>Reset</strong> button) and study <strong>Irregular Verbs (V1–V3)</strong>.</li>
+          <li><strong>Result &amp; Send:</strong> Download PDF, share on WhatsApp, or email results to your teacher.</li>
+        </ul>
+        <button id="howToCloseBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">&times;</button>
+      </div>
+    </section>
+
+    <section id="tab-definition" class="tab-panel mt-7 animate-fade space-y-6">
+      <div class="rounded-2xl border border-amber-200/90 bg-yellow-50/70 p-5 sm:p-6">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1.5">What is the Future Perfect Continuous?</p>
+        <p class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium">We use the <strong>Future Perfect Continuous</strong> (<strong>will have been + verb-ing</strong>) to emphasize the <strong>duration</strong> of an ongoing action continuing up to a specific point in the future.</p>
+      </div>
+      <div><h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">When to use it</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="guideUsesGrid"></div></div>
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Sentence Formulas</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200 p-5 bg-white space-y-2.5 text-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-2">Core Forms (will have been + V-ing)</h3>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-[11px] font-bold uppercase text-emerald-700 block">Affirmative (+)</span><span class="font-semibold text-slate-800">Subject + will have been + V-ing</span></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-[11px] font-bold uppercase text-rose-700 block">Negative (&minus;)</span><span class="font-semibold text-slate-800">Subject + won&rsquo;t / will not have been + V-ing</span></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-[11px] font-bold uppercase text-indigo-700 block">Question (?)</span><span class="font-semibold text-slate-800">Will + Subject + have been + V-ing ?</span></div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 p-5 bg-white space-y-2.5 text-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-2">Key Rules &amp; Duration Links</h3>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-[11px] font-bold uppercase text-emerald-700 block">All Subjects</span><span class="font-semibold text-slate-800">I / You / We / They / He / She / It all use <strong>will have been + V-ing</strong></span></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-[11px] font-bold uppercase text-slate-600 block">For + Duration</span><span class="font-semibold text-slate-800">Length of time (e.g., <em>for 5 years</em>, <em>for three hours</em>)</span></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-[11px] font-bold uppercase text-amber-700 block">By / By the time</span><span class="font-semibold text-slate-800"><em>She <strong>will have been teaching</strong> for a decade by June.</em></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-builder" class="tab-panel hidden mt-7 animate-fade">
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex flex-wrap bg-slate-100 border border-slate-200 rounded-full p-1 gap-1">
+            <button type="button" data-polarity="affirmative" class="polarity-btn pill-btn px-4 py-1.5 rounded-full text-sm font-semibold cursor-pointer bg-slate-900 text-white">Affirmative</button>
+            <button type="button" data-polarity="negative" class="polarity-btn pill-btn px-4 py-1.5 rounded-full text-sm font-semibold cursor-pointer text-slate-600">Negative</button>
+            <button type="button" data-polarity="question" class="polarity-btn pill-btn px-4 py-1.5 rounded-full text-sm font-semibold cursor-pointer text-slate-600">Question</button>
+          </div>
+          <div id="contractionWrap" class="hidden items-center bg-slate-100 border border-slate-200 rounded-full p-1 gap-1">
+            <button type="button" data-contract="full" class="contract-btn pill-btn px-3 py-1 rounded-full text-xs font-semibold cursor-pointer text-slate-600">Full form</button>
+            <button type="button" data-contract="short" class="contract-btn pill-btn px-3 py-1 rounded-full text-xs font-semibold cursor-pointer bg-white text-slate-900 shadow-sm">Contraction</button>
+          </div>
+        </div>
+        <div>
+          <div class="inline-flex flex-wrap bg-slate-100 border border-slate-200 rounded-full p-1 gap-1">
+            <button type="button" data-verbtype="for_duration" class="verbtype-btn pill-btn px-4 py-1.5 rounded-full text-sm font-semibold cursor-pointer bg-amber-400 text-slate-900">For Duration</button>
+            <button type="button" data-verbtype="by_time" class="verbtype-btn pill-btn px-4 py-1.5 rounded-full text-sm font-semibold cursor-pointer text-slate-600">By Future Time</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-2xl border-2 border-amber-300/90 bg-yellow-50/90 p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+          <p id="formulaLabel" class="text-[11px] font-bold uppercase tracking-wider text-amber-800/90"></p>
+          <span id="grammarHint" class="text-[11px] font-medium text-amber-700/80 hidden sm:inline"></span>
+        </div>
+        <div id="sentenceOutput" class="font-serif text-2xl sm:text-[1.9rem] font-bold leading-snug text-slate-900 min-h-[2.5rem]"></div>
+        <div class="mt-5 pt-4 border-t border-amber-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-600">
+            <span><span class="inline-block w-2 h-2 rounded-full bg-slate-800 mr-1"></span>Subject</span>
+            <span><span class="inline-block w-2 h-2 rounded-full bg-indigo-600 mr-1"></span>Will Have Been + V-ing</span>
+            <span><span class="inline-block w-2 h-2 rounded-full bg-teal-700 mr-1"></span>Complement</span>
+            <span><span class="inline-block w-2 h-2 rounded-full bg-amber-700 mr-1"></span>Marker</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="cardListenBtn" type="button" class="pill-btn bg-white text-slate-800 border border-amber-300/90 text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer">Listen</button>
+            <button id="copyBtn" type="button" class="pill-btn bg-white text-slate-800 border border-amber-300/90 text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer"><span id="copyBtnLabel">Copy</span></button>
+            <button id="randomizeBtn" type="button" class="pill-btn bg-slate-900 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full cursor-pointer">Randomize</button>
+          </div>
+        </div>
+      </div>
+      <div id="selectorRows" class="mt-8 space-y-6"></div>
+    </section>
+
+    <section id="tab-exercises" class="tab-panel hidden mt-7 animate-fade">
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button type="button" data-practice="mc" class="practice-tab pill-btn px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer bg-slate-900 text-white inline-flex items-center gap-2"><span>Practice 1: Multiple Choice</span><span id="badge-mc" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20">10 Qs</span></button>
+        <button type="button" data-practice="fitb" class="practice-tab pill-btn px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer bg-slate-100 text-slate-700 inline-flex items-center gap-2"><span>Practice 2: Fill in the Blank</span><span id="badge-fitb" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200">10 Qs</span></button>
+        <button type="button" data-practice="scramble" class="practice-tab pill-btn px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer bg-slate-100 text-slate-700 inline-flex items-center gap-2"><span>Practice 3: Unscramble</span><span id="badge-scramble" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200">8 Qs</span></button>
+        <button type="button" data-practice="verbs" class="practice-tab pill-btn px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer bg-slate-100 text-slate-700 inline-flex items-center gap-2"><span>Irregular Verbs (V1–V3)</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">24</span></button>
+      </div>
+
+      <div id="practice-mc" class="practice-panel space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div><h2 class="text-lg font-bold text-slate-900">Multiple Choice</h2><p class="text-xs text-slate-500">Choose the correct Future Perfect Continuous form.</p></div>
+          <div class="flex items-center gap-2"><div id="mcScoreBanner" class="hidden text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></div><button id="mcResetBtn" type="button" class="pill-btn px-3.5 py-1.5 rounded-xl bg-white text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">Reset Practice 1</button></div>
+        </div>
+        <div id="mcQuestionsList" class="space-y-4"></div>
+        <button id="mcSubmitBtn" type="button" class="pill-btn px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold cursor-pointer">Submit Practice 1</button>
+      </div>
+
+      <div id="practice-fitb" class="practice-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div><h2 class="text-lg font-bold text-slate-900">Fill in the Blank</h2><p class="text-xs text-slate-500">Type e.g. <em>will have been studying</em> or <em>won't have been waiting</em>.</p></div>
+          <div class="flex items-center gap-2"><div id="fitbScoreBanner" class="hidden text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></div><button id="fitbResetBtn" type="button" class="pill-btn px-3.5 py-1.5 rounded-xl bg-white text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">Reset Practice 2</button></div>
+        </div>
+        <div id="fitbQuestionsList" class="space-y-3.5"></div>
+        <button id="fitbSubmitBtn" type="button" class="pill-btn px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold cursor-pointer">Submit Practice 2</button>
+      </div>
+
+      <div id="practice-scramble" class="practice-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div><h2 class="text-lg font-bold text-slate-900">Sentence Unscramble</h2><p class="text-xs text-slate-500">Tap chips in order to form a correct sentence.</p></div>
+          <div class="flex items-center gap-2"><div id="scrambleScoreBanner" class="hidden text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></div><button id="scrambleResetBtn" type="button" class="pill-btn px-3.5 py-1.5 rounded-xl bg-white text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">Reset Practice 3</button></div>
+        </div>
+        <div id="scrambleQuestionsList" class="space-y-4"></div>
+        <button id="scrambleSubmitBtn" type="button" class="pill-btn px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold cursor-pointer">Submit Practice 3</button>
+      </div>
+
+      <div id="practice-verbs" class="practice-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div><h2 class="text-lg font-bold text-slate-900">Common Irregular Verbs (V1, V2, V3)</h2><p class="text-xs text-slate-500">Tap Listen to hear pronunciation in your selected accent.</p></div>
+          <div class="flex items-center gap-2">
+            <input id="verbSearchInput" type="text" placeholder="Search verb..." class="editorial-input w-40 px-3 py-1.5 rounded-xl text-xs font-medium"/>
+            <button id="verbResetBtn" type="button" class="pill-btn px-3.5 py-1.5 rounded-xl bg-white text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">Reset</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200">
+              <tr><th class="px-4 py-3 font-bold">V1</th><th class="px-4 py-3 font-bold">V2</th><th class="px-4 py-3 font-bold">V3</th><th class="px-4 py-3 font-bold">IPA</th><th class="px-4 py-3 font-bold text-right">Audio</th></tr>
+            </thead>
+            <tbody id="irregularVerbsTbody" class="divide-y divide-slate-100 text-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-results" class="tab-panel hidden mt-7 animate-fade space-y-6">
+      <div class="rounded-2xl border border-[#eadca6] p-5 bg-yellow-50/50">
+        <h2 class="text-base font-bold text-slate-900 mb-3">Student Information</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div><label for="studentName" class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label><input id="studentName" type="text" class="editorial-input w-full px-3.5 py-2.5 rounded-xl text-sm"/></div>
+          <div><label for="studentClass" class="block text-xs font-bold text-slate-700 mb-1">Class (optional)</label><input id="studentClass" type="text" class="editorial-input w-full px-3.5 py-2.5 rounded-xl text-sm"/></div>
+          <div><label for="studentEmail" class="block text-xs font-bold text-slate-700 mb-1">Email (optional)</label><input id="studentEmail" type="email" class="editorial-input w-full px-3.5 py-2.5 rounded-xl text-sm"/></div>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-5 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <h2 class="text-lg font-bold text-slate-900">Practice Summary</h2>
+          <div id="overallScoreChip" class="px-4 py-2 rounded-full bg-slate-100 text-slate-800 text-sm font-extrabold">Overall: 0 / 0 (0%)</div>
+        </div>
+        <div id="resultsBreakdown" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button id="sendGmailBtn" type="button" class="terra-btn pill-btn px-6 py-3 rounded-xl text-sm font-bold cursor-pointer"><span id="sendGmailLabel">Send to Teacher's Gmail</span></button>
+        <button id="downloadPdfBtn" type="button" class="pill-btn px-5 py-3 rounded-xl bg-white text-slate-800 border border-slate-300 text-sm font-semibold cursor-pointer">Download PDF Report</button>
+        <button id="shareWhatsappBtn" type="button" class="pill-btn px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold cursor-pointer">Share via WhatsApp</button>
+      </div>
+      <div id="sendStatusBox" class="hidden rounded-xl p-4 text-sm font-medium border"></div>
+      <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+        <button id="closeToWelcomeBtn" type="button" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-slate-200 cursor-pointer">Close</button>
+        <span class="text-[11px] text-slate-400">Returns to welcome page</span>
+      </div>
+    </section>
+
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity z-[1100]">Copied</div>
+  </main>
+  <footer class="text-center mt-5 text-xs text-slate-500">English House 101 <span class="font-serif italic text-[#b45a3c]">by Ahmad Dahlan (Alan)</span></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+const GMAIL_ENDPOINT="https://script.google.com/macros/s/AKfycbyTq8tFS18b8d39tAk9CmFdzGziWlCOFug5SlJQTlPxSh3-mRDDeHtEt230UAtcw0AC/exec";
+const GUIDE_USES=[
+  {title:'Ongoing Duration Until a Future Point',desc:'Highlights how long an activity will have been running.',example:'By 5 PM, I will have been studying for three hours.'},
+  {title:'Career & Study Milestones',desc:'Tracks long-term experience up to a future date.',example:'She will have been teaching for ten years next June.'},
+  {title:'Cause of a Future Situation',desc:'Explains why someone will feel tired or ready later.',example:'They will have been walking all day, so they will rest.'},
+  {title:'Uninterrupted Travel or Projects',desc:'Emphasizes continuous effort before an event.',example:'We will have been driving for six hours by nightfall.'}
+];
+const IRREGULAR_VERBS=[
+  ['be','was / were','been','/biː/ · /wɒz/ · /biːn/'],['begin','began','begun','/bɪˈɡɪn/ · /bɪˈɡæn/ · /bɪˈɡʌn/'],
+  ['break','broke','broken','/breɪk/ · /brəʊk/ · /ˈbrəʊkən/'],['bring','brought','brought','/brɪŋ/ · /brɔːt/ · /brɔːt/'],
+  ['buy','bought','bought','/baɪ/ · /bɔːt/ · /bɔːt/'],['choose','chose','chosen','/tʃuːz/ · /tʃəʊz/ · /ˈtʃəʊzən/'],
+  ['come','came','come','/kʌm/ · /keɪm/ · /kʌm/'],['do','did','done','/duː/ · /dɪd/ · /dʌn/'],
+  ['drink','drank','drunk','/drɪŋk/ · /dræŋk/ · /drʌŋk/'],['eat','ate','eaten','/iːt/ · /eɪt/ · /ˈiːtən/'],
+  ['find','found','found','/faɪnd/ · /faʊnd/ · /faʊnd/'],['forget','forgot','forgotten','/fəˈɡet/ · /fəˈɡɒt/ · /fəˈɡɒtən/'],
+  ['get','got','got / gotten','/ɡet/ · /ɡɒt/ · /ˈɡɒtən/'],['give','gave','given','/ɡɪv/ · /ɡeɪv/ · /ˈɡɪvən/'],
+  ['go','went','gone','/ɡəʊ/ · /went/ · /ɡɒn/'],['have','had','had','/hæv/ · /hæd/ · /hæd/'],
+  ['know','knew','known','/nəʊ/ · /njuː/ · /nəʊn/'],['leave','left','left','/liːv/ · /left/ · /left/'],
+  ['make','made','made','/meɪk/ · /meɪd/ · /meɪd/'],['read','read','read','/riːd/ · /red/ · /red/'],
+  ['see','saw','seen','/siː/ · /sɔː/ · /siːn/'],['send','sent','sent','/send/ · /sent/ · /sent/'],
+  ['take','took','taken','/teɪk/ · /tʊk/ · /ˈteɪkən/'],['write','wrote','written','/raɪt/ · /rəʊt/ · /ˈrɪtən/']
+].map(r=>({v1:r[0],v2:r[1],v3:r[2],ipa:r[3]}));
+const SUBJECTS=['I','You','We','They','The students','He','She','My friend'];
+const FOR_MARKERS=['None','for two hours','for five years','all morning','for six months','for a decade'];
+const BY_MARKERS=['None','by 5 PM','by Friday','by next June','by midnight','by the time you arrive'];
+const VERBS=[
+  {base:'study',ing:'studying',comp:['English','for the exam','at the library']},
+  {base:'work',ing:'working',comp:['on this project','at the company','from home']},
+  {base:'wait',ing:'waiting',comp:['at the station','for the bus','in line']},
+  {base:'live',ing:'living',comp:['in Jakarta','by the coast','abroad']},
+  {base:'drive',ing:'driving',comp:['along the highway','toward the city','all night']},
+  {base:'teach',ing:'teaching',comp:['online classes','grammar','speaking skills']},
+  {base:'practice',ing:'practicing',comp:['the piano','pronunciation','presentation slides']},
+  {base:'travel',ing:'travelling',comp:['across Europe','by train','with family']}
+];
+const MC_Q=[
+  {q:'By 6 PM, I ___ for four hours.',o:['study','will study','will have been studying','have studied'],a:2,e:'Ongoing duration up to a future point uses will have been + V-ing.'},
+  {q:'Next month, she ___ at the bank for ten years.',o:['will have been working','works','worked','is working'],a:0,e:'Ten-year duration up to next month uses will have been working.'},
+  {q:'They ___ for long when the train arrives.',o:["won't have been waiting","haven't waited","didn't wait","don't wait"],a:0,e:"Negative form uses won't have been waiting."},
+  {q:'___ you have been practicing before the concert?',o:['Do','Will','Did','Have'],a:1,e:'Questions start with Will + subject + have been + V-ing.'},
+  {q:'By the time we land, we ___ for nine hours.',o:['fly','flew','will have been flying','are flying'],a:2,e:'Continuous flight duration uses will have been flying.'},
+  {q:'How long ___ he have been living there by June?',o:['does','will','did','has'],a:1,e:'Future Perfect Continuous questions use will.'},
+  {q:'We ___ on the bridge for two hours by dusk.',o:["won't have been standing","haven't stood","didn't stand","aren't standing"],a:0,e:"Negative form is won't have been standing."},
+  {q:'The team ___ all morning before the match starts.',o:['will have been training','trains','trained','is training'],a:0,e:'Continuous morning training uses will have been training.'},
+  {q:'___ they have been studying all night?',o:['Will','Do','Have','Are'],a:0,e:'Yes/no questions begin with Will.'},
+  {q:'She ___ English for five years by graduation.',o:["won't have been learning","hasn't learned","didn't learn","isn't learning"],a:0,e:"Negative form uses won't have been learning."}
+];
+const FITB_Q=[
+  {b:'I',v:'study',a:'for three hours by 8 PM.',ans:['will have been studying']},
+  {b:'She',v:'teach',a:'for a decade by next June.',ans:['will have been teaching']},
+  {b:'They',v:'not / wait',a:'long when we arrive.',ans:["won't have been waiting",'will not have been waiting']},
+  {b:'We',v:'work',a:'on this draft for two weeks.',ans:['will have been working']},
+  {b:'He',v:'drive',a:'all night by dawn.',ans:['will have been driving']},
+  {b:'The students',v:'practice',a:'for an hour before noon.',ans:['will have been practicing']},
+  {b:'It',v:'not / rain',a:'for long by morning.',ans:["won't have been raining",'will not have been raining']},
+  {b:'You',v:'live',a:'in Surabaya for five years.',ans:['will have been living']},
+  {b:'My friend',v:'travel',a:'for ten days by Sunday.',ans:['will have been travelling','will have been traveling']},
+  {b:'We',v:'prepare',a:'for the test all week.',ans:['will have been preparing']}
+];
+const SCR_Q=[
+  {w:['I','will','have','been','studying','for','hours.'],t:'I will have been studying for hours.'},
+  {w:['She','will','have','been','waiting','by','noon.'],t:'She will have been waiting by noon.'},
+  {w:['Will','you','have','been','working','today?'],t:'Will you have been working today?'},
+  {w:['They',"won't",'have','been','sleeping','long.'],t:"They won't have been sleeping long."},
+  {w:['He','will','have','been','driving','all','day.'],t:'He will have been driving all day.'},
+  {w:['Will','it','have','been','raining','by','dawn?'],t:'Will it have been raining by dawn?'},
+  {w:['We','will','have','been','living','here.'],t:'We will have been living here.'},
+  {w:['The','students','will','have','been','reading.'],t:'The students will have been reading.'}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const sp=(t,c)=>`<span class="slot-token ${c}">${esc(t)}</span>`;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let toastT;
+function toast(m){const el=$('toast');el.textContent=m;el.classList.remove('opacity-0');el.classList.add('opacity-100');clearTimeout(toastT);toastT=setTimeout(()=>{el.classList.remove('opacity-100');el.classList.add('opacity-0')},1800)}
+function speak(t){if(!('speechSynthesis' in window))return toast('Speech not supported');window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),l=$('accentSelect').value;u.lang=l;const vs=window.speechSynthesis.getVoices();const m=vs.find(v=>v.lang&&v.lang.toLowerCase()===l.toLowerCase())||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(l.split('-')[0].toLowerCase()));if(m)u.voice=m;u.rate=.95;window.speechSynthesis.speak(u)}
+
+const S={tab:'definition',pol:'affirmative',vt:'for_duration',short:true,plain:'',si:0,vi:0,ci:0,ti:1,vf:'',ex:{mc:{ans:{},sub:false,sc:0,tot:MC_Q.length},fitb:{ans:{},sub:false,sc:0,tot:FITB_Q.length},scr:{pl:SCR_Q.map(()=>[]),po:SCR_Q.map(q=>shuf(q.w.slice())),sub:false,sc:0,tot:SCR_Q.length}}};
+
+function applyTheme(th){const d=th==='dark';document.documentElement.classList.toggle('dark',d);document.querySelectorAll('.theme-label').forEach(el=>el.textContent=d?'Light':'Dark');try{localStorage.setItem('fpc_theme',th)}catch(e){}}
+const togTheme=()=>applyTheme(document.documentElement.classList.contains('dark')?'light':'dark');
+$('themeToggleBtn').onclick=togTheme;$('sidebarThemeToggleBtn').onclick=togTheme;$('welcomeThemeToggleBtn').onclick=togTheme;
+try{applyTheme(localStorage.getItem('fpc_theme')==='dark'?'dark':'light')}catch(e){}
+
+function setSide(o){$('sidebarDrawer').classList.toggle('open',o);$('sidebarBackdrop').classList.toggle('open',o)}
+$('hamburgerBtn').onclick=()=>setSide(true);$('sidebarCloseBtn').onclick=()=>setSide(false);$('sidebarBackdrop').onclick=()=>setSide(false);
+
+function switchTab(t){S.tab=t;document.querySelectorAll('#sidebarDrawer .nav-tab').forEach(b=>{const a=b.dataset.tab===t;b.classList.toggle('bg-slate-900',a);b.classList.toggle('text-white',a);b.classList.toggle('text-slate-600',!a)});document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('hidden',p.id!==`tab-${t}`));if(t==='results')renderResults();setSide(false);window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('#sidebarDrawer .nav-tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
+function start(){const n=$('welcomeNameInput').value.trim();if(!n){$('welcomeError').classList.remove('hidden');return $('welcomeNameInput').focus()}$('welcomeError').classList.add('hidden');$('studentName').value=n;$('welcomeScreen').classList.add('hidden');document.querySelector('main').classList.remove('hidden');switchTab('definition')}
+$('startLessonBtn').onclick=start;$('welcomeNameInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();start()}};
+$('closeToWelcomeBtn').onclick=()=>{setSide(false);['studentName','studentClass','studentEmail','welcomeNameInput'].forEach(i=>$(i).value='');document.querySelector('main').classList.add('hidden');$('welcomeScreen').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
+$('howToToggleBtn').onclick=()=>{const p=$('howToPanel'),o=!p.classList.contains('howto-open');p.classList.toggle('howto-open',o);p.classList.toggle('howto-closed',!o)};
+$('howToCloseBtn').onclick=()=>{$('howToPanel').classList.remove('howto-open');$('howToPanel').classList.add('howto-closed')};
+
+GUIDE_USES.forEach(it=>{const d=document.createElement('div');d.className='rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between gap-3';d.innerHTML=`<div><h3 class="text-sm font-bold text-slate-900">${esc(it.title)}</h3><p class="text-xs text-slate-500 mt-0.5">${esc(it.desc)}</p></div><div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100"><span class="text-sm font-semibold text-indigo-700">&ldquo;${esc(it.example)}&rdquo;</span><button type="button" class="pill-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white text-xs font-semibold cursor-pointer">Listen</button></div>`;d.querySelector('button').onclick=()=>speak(it.example);$('guideUsesGrid').appendChild(d)});
+
+function chipRow(title,items,act,cb){const g=document.createElement('div');g.innerHTML=`<h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">${title} (CLICK ONE)</h3>`;const r=document.createElement('div');r.className='flex flex-wrap gap-2';items.forEach((lb,i)=>{const b=document.createElement('button');b.type='button';b.textContent=lb;b.className=i===act?'pill-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white border border-slate-900 cursor-pointer':'pill-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 cursor-pointer';b.onclick=()=>cb(i);r.appendChild(b)});g.appendChild(r);return g}
+
+function updateBuilder(){
+  document.querySelectorAll('.polarity-btn').forEach(b=>{const a=b.dataset.polarity===S.pol;b.classList.toggle('bg-slate-900',a);b.classList.toggle('text-white',a);b.classList.toggle('text-slate-600',!a)});
+  document.querySelectorAll('.verbtype-btn').forEach(b=>{const a=b.dataset.verbtype===S.vt;b.classList.toggle('bg-amber-400',a);b.classList.toggle('text-slate-900',a);b.classList.toggle('text-slate-600',!a)});
+  $('contractionWrap').classList.toggle('hidden',S.pol!=='negative');$('contractionWrap').classList.toggle('inline-flex',S.pol==='negative');
+  document.querySelectorAll('.contract-btn').forEach(b=>{const a=(b.dataset.contract==='short')===S.short;b.classList.toggle('bg-white',a);b.classList.toggle('text-slate-900',a);b.classList.toggle('shadow-sm',a);b.classList.toggle('text-slate-600',!a)});
+  const subj=SUBJECTS[S.si],v=VERBS[S.vi],comp=v.comp[S.ci%v.comp.length],ml=S.vt==='for_duration'?FOR_MARKERS:BY_MARKERS,mk=ml[S.ti%ml.length],hm=mk!=='None';
+  const sm=subj==='I'?'I':subj[0].toLowerCase()+subj.slice(1);
+  let f='',h='',hp=[],tp=[];
+  if(S.pol==='affirmative'){f=`AFFIRMATIVE: SUBJECT + WILL HAVE BEEN + V-ING + COMPLEMENT${hm?' + MARKER':''}`;h=`Uses will have been ${v.ing}`;hp=[sp(subj,'slot-subject'),sp(`will have been ${v.ing}`,'slot-verb'),sp(comp,'slot-complement')];tp=[subj,`will have been ${v.ing}`,comp];if(hm){hp.push(sp(mk,'slot-time'));tp.push(mk)}S.plain=tp.join(' ')+'.';$('sentenceOutput').innerHTML=`&ldquo;${hp.join(' ')}.&rdquo;`}
+  else if(S.pol==='negative'){const n=S.short?"won't":'will not';f=`NEGATIVE: SUBJECT + WILL NOT HAVE BEEN + V-ING + COMPLEMENT${hm?' + MARKER':''}`;h=`Uses ${n} have been ${v.ing}`;hp=[sp(subj,'slot-subject'),sp(`${n} have been ${v.ing}`,'slot-verb'),sp(comp,'slot-complement')];tp=[subj,`${n} have been ${v.ing}`,comp];if(hm){hp.push(sp(mk,'slot-time'));tp.push(mk)}S.plain=tp.join(' ')+'.';$('sentenceOutput').innerHTML=`&ldquo;${hp.join(' ')}.&rdquo;`}
+  else{f=`QUESTION: WILL + SUBJECT + HAVE BEEN + V-ING + COMPLEMENT${hm?' + MARKER':''} ?`;h=`Starts with Will + ${sm} + have been ${v.ing}`;hp=[sp('Will','slot-verb'),sp(sm,'slot-subject'),sp(`have been ${v.ing}`,'slot-verb'),sp(comp,'slot-complement')];tp=['Will',sm,`have been ${v.ing}`,comp];if(hm){hp.push(sp(mk,'slot-time'));tp.push(mk)}S.plain=tp.join(' ')+'?';$('sentenceOutput').innerHTML=`&ldquo;${hp.join(' ')}?&rdquo;`}
+  $('formulaLabel').textContent=f;$('grammarHint').textContent=h;
+  const sr=$('selectorRows');sr.innerHTML='';
+  sr.appendChild(chipRow('SUBJECT',SUBJECTS,S.si,i=>{S.si=i;updateBuilder()}));
+  sr.appendChild(chipRow('VERB (V1 → V-ING)',VERBS.map(x=>`${x.base} (${x.ing})`),S.vi,i=>{S.vi=i;S.ci=0;updateBuilder()}));
+  sr.appendChild(chipRow('COMPLEMENT',v.comp,S.ci%v.comp.length,i=>{S.ci=i;updateBuilder()}));
+  sr.appendChild(chipRow(S.vt==='for_duration'?'DURATION MARKER':'BY TIME MARKER',ml,S.ti%ml.length,i=>{S.ti=i;updateBuilder()}));
+}
+document.querySelectorAll('.polarity-btn').forEach(b=>b.onclick=()=>{S.pol=b.dataset.polarity;updateBuilder()});
+document.querySelectorAll('.verbtype-btn').forEach(b=>b.onclick=()=>{S.vt=b.dataset.verbtype;updateBuilder()});
+document.querySelectorAll('.contract-btn').forEach(b=>b.onclick=()=>{S.short=b.dataset.contract==='short';updateBuilder()});
+$('cardListenBtn').onclick=()=>speak(S.plain);
+$('copyBtn').onclick=()=>{const t=document.createElement('textarea');t.value=S.plain;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);$('copyBtnLabel').textContent='Copied!';toast('Sentence copied');setTimeout(()=>$('copyBtnLabel').textContent='Copy',1200)};
+$('randomizeBtn').onclick=()=>{const r=n=>Math.floor(Math.random()*n);S.si=r(SUBJECTS.length);S.vi=r(VERBS.length);S.ci=r(VERBS[S.vi].comp.length);S.ti=r(FOR_MARKERS.length);updateBuilder()};
+
+document.querySelectorAll('.practice-tab').forEach(b=>b.onclick=()=>{const n=b.dataset.practice;document.querySelectorAll('.practice-tab').forEach(x=>{const a=x.dataset.practice===n;x.classList.toggle('bg-slate-900',a);x.classList.toggle('text-white',a);x.classList.toggle('bg-slate-100',!a);x.classList.toggle('text-slate-700',!a)});document.querySelectorAll('.practice-panel').forEach(p=>p.classList.toggle('hidden',p.id!==`practice-${n}`))});
+
+function badges(){const d=[S.ex.mc.sub,S.ex.fitb.sub,S.ex.scr.sub].filter(Boolean).length;$('navProgressBadge').textContent=`${d}/3`;$('badge-mc').textContent=S.ex.mc.sub?`${S.ex.mc.sc}/${S.ex.mc.tot}`:`${MC_Q.length} Qs`;$('badge-fitb').textContent=S.ex.fitb.sub?`${S.ex.fitb.sc}/${S.ex.fitb.tot}`:`${FITB_Q.length} Qs`;$('badge-scramble').textContent=S.ex.scr.sub?`${S.ex.scr.sc}/${S.ex.scr.tot}`:`${SCR_Q.length} Qs`}
+
+function renderMC(){
+  const c=$('mcQuestionsList');c.innerHTML='';const ex=S.ex.mc;
+  MC_Q.forEach((it,i)=>{const pk=ex.ans[i],ok=ex.sub&&pk===it.a,d=document.createElement('div');d.className=`rounded-2xl border p-4 ${ex.sub?(ok?'border-emerald-200 bg-emerald-50/40':'border-rose-200 bg-rose-50/40'):'border-slate-200 bg-white'}`;d.innerHTML=`<p class="text-sm font-semibold text-slate-900 mb-3">${i+1}. ${esc(it.q)}</p>`;const g=document.createElement('div');g.className='grid grid-cols-1 sm:grid-cols-2 gap-2';it.o.forEach((op,oi)=>{const b=document.createElement('button');b.type='button';b.textContent=op;b.disabled=ex.sub;b.className='pill-btn text-left px-3.5 py-2.5 rounded-xl text-sm font-medium border cursor-pointer '+(ex.sub?(oi===it.a?'bg-emerald-600 text-white border-emerald-600':pk===oi?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-500 border-slate-200'):(pk===oi?'bg-slate-900 text-white border-slate-900':'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'));b.onclick=()=>{ex.ans[i]=oi;renderMC()};g.appendChild(b)});d.appendChild(g);if(ex.sub){const p=document.createElement('p');p.className=`mt-2 text-xs font-medium ${ok?'text-emerald-700':'text-rose-700'}`;p.textContent=ok?`Correct! ${it.e}`:`Key: "${it.o[it.a]}". ${it.e}`;d.appendChild(p)}c.appendChild(d)});
+  $('mcScoreBanner').classList.toggle('hidden',!ex.sub);if(ex.sub)$('mcScoreBanner').textContent=`Score: ${ex.sc}/${ex.tot} (${Math.round(ex.sc/ex.tot*100)}%)`;
+}
+$('mcSubmitBtn').onclick=()=>{S.ex.mc.sc=MC_Q.filter((q,i)=>S.ex.mc.ans[i]===q.a).length;S.ex.mc.sub=true;renderMC();badges();toast('Practice 1 submitted')};
+$('mcResetBtn').onclick=()=>{S.ex.mc={ans:{},sub:false,sc:0,tot:MC_Q.length};renderMC();badges();toast('Practice 1 reset')};
+
+function renderFITB(){
+  const c=$('fitbQuestionsList');c.innerHTML='';const ex=S.ex.fitb;
+  FITB_Q.forEach((it,i)=>{const v=(ex.ans[i]||'').trim(),ok=ex.sub&&it.ans.includes(v.toLowerCase()),d=document.createElement('div');d.className=`rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-2 ${ex.sub?(ok?'border-emerald-200 bg-emerald-50/40':'border-rose-200 bg-rose-50/40'):'border-slate-200 bg-white'}`;const l=document.createElement('div');l.className='text-sm font-medium text-slate-800 flex flex-wrap items-center gap-2';l.innerHTML=`<span class="font-bold text-slate-400">${i+1}.</span><span>${esc(it.b)}</span>`;const inp=document.createElement('input');inp.type='text';inp.value=ex.ans[i]||'';inp.placeholder=it.v;inp.disabled=ex.sub;inp.className='w-56 px-3 py-1.5 rounded-lg border text-sm font-semibold';inp.oninput=e=>ex.ans[i]=e.target.value;l.appendChild(inp);const spn=document.createElement('span');spn.textContent=`${it.a} (${it.v})`;l.appendChild(spn);d.appendChild(l);if(ex.sub){const f=document.createElement('span');f.className=`text-xs font-bold ${ok?'text-emerald-700':'text-rose-700'}`;f.textContent=ok?'Correct ✓':`Key: ${it.ans[0]}`;d.appendChild(f)}c.appendChild(d)});
+  $('fitbScoreBanner').classList.toggle('hidden',!ex.sub);if(ex.sub)$('fitbScoreBanner').textContent=`Score: ${ex.sc}/${ex.tot} (${Math.round(ex.sc/ex.tot*100)}%)`;
+}
+$('fitbSubmitBtn').onclick=()=>{S.ex.fitb.sc=FITB_Q.filter((q,i)=>q.ans.includes((S.ex.fitb.ans[i]||'').trim().toLowerCase())).length;S.ex.fitb.sub=true;renderFITB();badges();toast('Practice 2 submitted')};
+$('fitbResetBtn').onclick=()=>{S.ex.fitb={ans:{},sub:false,sc:0,tot:FITB_Q.length};renderFITB();badges();toast('Practice 2 reset')};
+
+function renderScr(){
+  const c=$('scrambleQuestionsList');c.innerHTML='';const ex=S.ex.scr;
+  SCR_Q.forEach((it,i)=>{const pl=ex.pl[i],po=ex.po[i],ok=ex.sub&&pl.join(' ')===it.t,d=document.createElement('div');d.className=`rounded-2xl border p-4 ${ex.sub?(ok?'border-emerald-200 bg-emerald-50/40':'border-rose-200 bg-rose-50/40'):'border-slate-200 bg-white'}`;d.innerHTML=`<div class="flex justify-between mb-2"><span class="text-xs font-bold uppercase text-slate-500">Sentence ${i+1}</span>${!ex.sub&&pl.length?`<button type="button" class="clr text-xs font-semibold text-slate-500 cursor-pointer">Clear</button>`:''}</div>`;const tr=document.createElement('div');tr.className='min-h-[44px] p-2 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 flex flex-wrap gap-1.5 mb-2';if(!pl.length)tr.innerHTML='<span class="text-xs text-slate-400">Tap chips below...</span>';pl.forEach((w,wi)=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.disabled=ex.sub;b.className='px-3 py-1 rounded-lg bg-slate-900 text-white text-sm font-semibold cursor-pointer';b.onclick=()=>{po.push(pl.splice(wi,1)[0]);renderScr()};tr.appendChild(b)});d.appendChild(tr);if(!ex.sub){const bk=document.createElement('div');bk.className='flex flex-wrap gap-1.5';po.forEach((w,pi)=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.className='px-3 py-1 rounded-lg bg-white border border-slate-300 text-slate-800 text-sm font-medium cursor-pointer';b.onclick=()=>{pl.push(po.splice(pi,1)[0]);renderScr()};bk.appendChild(b)});d.appendChild(bk)}else{const p=document.createElement('p');p.className=`text-xs font-semibold ${ok?'text-emerald-700':'text-rose-700'}`;p.textContent=ok?'Correct! ✓':`Key: "${it.t}"`;d.appendChild(p)}const clr=d.querySelector('.clr');if(clr)clr.onclick=()=>{ex.po[i]=shuf(it.w.slice());ex.pl[i]=[];renderScr()};c.appendChild(d)});
+  $('scrambleScoreBanner').classList.toggle('hidden',!ex.sub);if(ex.sub)$('scrambleScoreBanner').textContent=`Score: ${ex.sc}/${ex.tot} (${Math.round(ex.sc/ex.tot*100)}%)`;
+}
+$('scrambleSubmitBtn').onclick=()=>{S.ex.scr.sc=SCR_Q.filter((q,i)=>S.ex.scr.pl[i].join(' ')===q.t).length;S.ex.scr.sub=true;renderScr();badges();toast('Practice 3 submitted')};
+$('scrambleResetBtn').onclick=()=>{S.ex.scr={pl:SCR_Q.map(()=>[]),po:SCR_Q.map(q=>shuf(q.w.slice())),sub:false,sc:0,tot:SCR_Q.length};renderScr();badges();toast('Practice 3 reset')};
+
+function renderVerbs(){const tb=$('irregularVerbsTbody'),q=S.vf.trim().toLowerCase();tb.innerHTML='';IRREGULAR_VERBS.filter(v=>!q||v.v1.includes(q)||v.v2.includes(q)||v.v3.includes(q)).forEach(v=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="px-4 py-2.5 font-bold text-slate-900">${esc(v.v1)}</td><td class="px-4 py-2.5">${esc(v.v2)}</td><td class="px-4 py-2.5 font-semibold text-indigo-700">${esc(v.v3)}</td><td class="px-4 py-2.5 text-xs font-mono text-slate-500">${esc(v.ipa)}</td><td class="px-4 py-2.5 text-right"><button type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-900 hover:text-white text-xs font-semibold cursor-pointer">Listen</button></td>`;tr.querySelector('button').onclick=()=>speak(`${v.v1}, ${v.v2}, ${v.v3}`);tb.appendChild(tr)})}
+$('verbSearchInput').oninput=e=>{S.vf=e.target.value;renderVerbs()};$('verbResetBtn').onclick=()=>{S.vf='';$('verbSearchInput').value='';renderVerbs()};
+
+function summary(){const list=[];if(S.ex.mc.sub)list.push({name:'Practice 1: Multiple Choice',score:S.ex.mc.sc,total:S.ex.mc.tot});if(S.ex.fitb.sub)list.push({name:'Practice 2: Fill in the Blank',score:S.ex.fitb.sc,total:S.ex.fitb.tot});if(S.ex.scr.sub)list.push({name:'Practice 3: Unscramble',score:S.ex.scr.sc,total:S.ex.scr.tot});const ts=list.reduce((a,b)=>a+b.score,0),tp=list.reduce((a,b)=>a+b.total,0);return{list,ts,tp,pct:tp?Math.round(ts/tp*100):0}}
+function renderResults(){const sm=summary();$('overallScoreChip').textContent=`Overall: ${sm.ts} / ${sm.tp} (${sm.pct}%)`;const g=$('resultsBreakdown');g.innerHTML='';[['Practice 1: Multiple Choice',S.ex.mc],['Practice 2: Fill in the Blank',S.ex.fitb],['Practice 3: Unscramble',S.ex.scr]].forEach(([lb,d])=>{const c=document.createElement('div');c.className=`rounded-xl border p-4 ${d.sub?'border-emerald-200 bg-emerald-50/50':'border-slate-200 bg-slate-50/60'}`;c.innerHTML=`<p class="text-xs font-bold text-slate-600">${lb}</p><p class="text-xl font-extrabold mt-1 ${d.sub?'text-emerald-800':'text-slate-400'}">${d.sub?`${d.sc}/${d.tot}`:'Not submitted'}</p>`;g.appendChild(c)})}
+function status(m,err){const b=$('sendStatusBox');b.textContent=m;b.className=`rounded-xl p-4 text-sm font-semibold border ${err?'bg-rose-50 border-rose-200 text-rose-800':'bg-emerald-50 border-emerald-200 text-emerald-800'}`;b.classList.remove('hidden')}
+function check(){const n=$('studentName').value.trim(),sm=summary();if(!n){status('Please enter your full name first.',true);return null}if(!sm.list.length){status('Please submit at least one practice first.',true);return null}return{name:n,cls:$('studentClass').value.trim()||'-',em:$('studentEmail').value.trim()||'-',sm}}
+
+function reviewRows(){
+  const out=[];
+  if(S.ex.mc.sub)out.push({k:'mc',t:'Practice 1: Multiple Choice',s:S.ex.mc.sc,n:S.ex.mc.tot,r:MC_Q.map((q,i)=>{const p=S.ex.mc.ans[i];return{i:i+1,q:q.q,y:p!==undefined?q.o[p]:'(No answer)',a:q.o[q.a],ok:p===q.a}})});
+  if(S.ex.fitb.sub)out.push({k:'fitb',t:'Practice 2: Fill in the Blank',s:S.ex.fitb.sc,n:S.ex.fitb.tot,r:FITB_Q.map((q,i)=>{const y=(S.ex.fitb.ans[i]||'').trim();return{i:i+1,q:`${q.b} ___ ${q.a} (${q.v})`,y:y||'(No answer)',a:q.ans[0],ok:q.ans.includes(y.toLowerCase())}})});
+  if(S.ex.scr.sub)out.push({k:'scr',t:'Practice 3: Unscramble',s:S.ex.scr.sc,n:S.ex.scr.tot,r:SCR_Q.map((q,i)=>{const pl=S.ex.scr.pl[i]||[];return{i:i+1,q:`Words: ${q.w.join(' / ')}`,y:pl.length?pl.join(' '):'(No answer)',a:q.t,ok:pl.join(' ')===q.t}})});
+  return out;
+}
+
+function makePdf(info){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a4'});
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=36,CW=W-M*2;
+  const C={slate:[15,23,42],indigo:[79,70,229],teal:[13,148,136],amber:[217,119,6],ok:[5,150,105],okBg:[236,253,245],okBd:[167,243,208],bad:[225,29,72],badBg:[255,241,242],badBd:[254,205,211],bg:[248,250,252],bd:[226,232,240],mut:[71,85,105]};
+  let y=0;
+  const need=h=>{if(y+h>H-52){doc.addPage();y=42}};
+
+  doc.setFillColor(...C.slate);doc.rect(0,0,W,102,'F');
+  doc.setFillColor(...C.indigo);doc.rect(0,94,W,8,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18.5);
+  doc.text('Future Perfect Continuous \u2014 Practice Report',M,43);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(203,213,225);
+  doc.text('Interactive Lesson & Builder \u00b7 English House 101 by Ahmad Dahlan (Alan)',M,65);
+
+  const pill=info.sm.pct>=80?C.ok:info.sm.pct>=60?C.amber:C.indigo;
+  doc.setFillColor(...pill);doc.roundedRect(W-M-124,29,124,42,8,8,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(13);
+  doc.text(`${info.sm.ts}/${info.sm.tp} (${info.sm.pct}%)`,W-M-62,55,{align:'center'});
+
+  y=122;
+  const cw=(CW-18)/3;
+  [['STUDENT NAME',info.name,C.indigo],['CLASS & EMAIL',`${info.cls} \u00b7 ${info.em}`,C.teal],['SUBMITTED ON',new Date().toLocaleString(),C.amber]].forEach(([lb,val,ac],i)=>{
+    const x=M+i*(cw+9);
+    doc.setFillColor(...C.bg);doc.setDrawColor(...C.bd);doc.roundedRect(x,y,cw,56,8,8,'FD');
+    doc.setFillColor(...ac);doc.rect(x,y,4,56,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(...C.mut);doc.text(lb,x+12,y+18);
+    doc.setFontSize(9.5);doc.setTextColor(...C.slate);doc.text(doc.splitTextToSize(val,cw-20).slice(0,2),x+12,y+34);
+  });
+
+  y+=76;
+  doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...C.slate);
+  doc.text('Completed Exercise Breakdown',M,y);y+=14;
+
+  info.sm.list.forEach((ex,i)=>{
+    const p=Math.round(ex.score/ex.total*100),ac=i===0?C.indigo:i===1?C.teal:C.amber;
+    doc.setFillColor(255,255,255);doc.setDrawColor(...C.bd);doc.roundedRect(M,y,CW,40,7,7,'FD');
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...C.slate);doc.text(ex.name,M+12,y+16);
+    doc.setFillColor(...ac);doc.roundedRect(W-M-88,y+7,76,18,9,9,'F');
+    doc.setTextColor(255,255,255);doc.setFontSize(8.5);doc.text(`${ex.score}/${ex.total} (${p}%)`,W-M-50,y+19,{align:'center'});
+    doc.setFillColor(...C.bd);doc.roundedRect(M+12,y+27,CW-24,6,3,3,'F');
+    doc.setFillColor(...ac);doc.roundedRect(M+12,y+27,Math.max(6,(CW-24)*p/100),6,3,3,'F');
+    y+=50;
+  });
+
+  y+=8;
+  const sections=reviewRows();
+  sections.forEach((sec,si)=>{
+    need(64);
+    const ac=sec.k==='mc'?C.indigo:sec.k==='fitb'?C.teal:C.amber;
+    doc.setFillColor(...ac);doc.roundedRect(M,y,CW,26,6,6,'F');
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(10.5);
+    doc.text(`${sec.t} \u2014 Review`,M+12,y+17);doc.text(`${sec.s} / ${sec.n}`,W-M-12,y+17,{align:'right'});
+    y+=34;
+    sec.r.forEach(row=>{
+      const qL=doc.splitTextToSize(`${row.i}. ${row.q}`,CW*.44);
+      const aL=doc.splitTextToSize(`Your: ${row.y}  |  Key: ${row.a}`,CW*.42);
+      const rh=Math.max(26,Math.max(qL.length,aL.length)*12+10);
+      need(rh+6);
+      doc.setFillColor(...(row.ok?C.okBg:C.badBg));doc.setDrawColor(...(row.ok?C.okBd:C.badBd));
+      doc.roundedRect(M,y,CW,rh,5,5,'FD');
+      doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...C.slate);doc.text(qL,M+8,y+14);
+      doc.setTextColor(...C.mut);doc.text(aL,M+CW*.47,y+14);
+      doc.setFont('helvetica','bold');doc.setTextColor(...(row.ok?C.ok:C.bad));
+      doc.text(row.ok?'PASS':'FIX',W-M-10,y+15,{align:'right'});
+      y+=rh+5;
+    });
+    if(si<sections.length-1)y+=10;
+  });
+
+  const pages=doc.getNumberOfPages();
+  for(let p=1;p<=pages;p++){
+    doc.setPage(p);doc.setDrawColor(...C.bd);doc.setLineWidth(.75);doc.line(M,H-34,W-M,H-34);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...C.mut);
+    doc.text('English House 101 by Ahmad Dahlan (Alan) \u2014 Future Perfect Continuous Report',M,H-19);
+    doc.text(`Page ${p} of ${pages}`,W-M,H-19,{align:'right'});
+  }
+
+  const fn=`Future_Perfect_Continuous_${info.name.replace(/[^a-zA-Z0-9_-]+/g,'_')}.pdf`;
+  const du=doc.output('datauristring');
+  return{doc,fn,b64:du.includes(',')?du.split(',')[1]:''};
+}
+
+async function sendGmail(info,pdf,act){try{await fetch(GMAIL_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:act,lesson:'Future Perfect Continuous',studentName:info.name,studentClass:info.cls,studentEmail:info.em,completedExercises:info.sm.list,totalScore:info.sm.ts,totalPossible:info.sm.tp,percentage:`${info.sm.pct}%`,pdfFileName:pdf.fn,pdfBase64:pdf.b64,timestamp:new Date().toISOString()})});return{ok:true,msg:`Gmail submission queued (${pdf.fn}).`}}catch(e){return{ok:false,msg:'Could not reach Gmail endpoint.'}}}
+
+$('sendGmailBtn').onclick=async()=>{const info=check();if(!info)return;$('sendGmailLabel').textContent='Sending...';const r=await sendGmail(info,makePdf(info),'send_gmail');status(r.msg,!r.ok);$('sendGmailLabel').textContent="Send to Teacher's Gmail"};
+$('downloadPdfBtn').onclick=async()=>{const info=check();if(!info)return;const pdf=makePdf(info);pdf.doc.save(pdf.fn);toast('PDF downloaded');const r=await sendGmail(info,pdf,'download_pdf');status(`PDF saved (${pdf.fn}). ${r.msg}`,!r.ok)};
+$('shareWhatsappBtn').onclick=async()=>{const info=check();if(!info)return;const pdf=makePdf(info);const txt=['*Future Perfect Continuous — Result*','English House 101 by Ahmad Dahlan (Alan)','',`Name: ${info.name}`,`Class: ${info.cls}`,'',...info.sm.list.map(x=>`• ${x.name}: ${x.score}/${x.total}`),'',`*Overall: ${info.sm.ts}/${info.sm.tp} (${info.sm.pct}%)*`].join('\n');window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,'_blank');const r=await sendGmail(info,pdf,'share_whatsapp');status(`WhatsApp opened. ${r.msg}`,!r.ok)};
+
+updateBuilder();renderMC();renderFITB();renderScr();renderVerbs();badges();
+})();
+</script>
+</body>
+</html>
